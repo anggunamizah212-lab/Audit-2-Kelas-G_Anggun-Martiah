@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomi Interaktif: Rig Pengujian Audit Siklus Penjualan PT NNP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#0f172a',
+                            900: '#0b0f19',
+                            950: '#030712'
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Smooth Transitions & Gauge Kinetics */
+        .isometric-node {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+        }
+        .isometric-node:hover {
+            filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
+        }
+        .needle-pivot {
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform-origin: 520px 180px;
+        }
+        .pulse-danger {
+            animation: pulse-danger 1.8s infinite;
+        }
+        @keyframes pulse-danger {
+            0%, 100% { opacity: 0.2; transform: scale(0.98); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+        .scanline-effect {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 6px 100%;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500 selection:text-slate-900 p-2 sm:p-4 lg:p-6">
+
+    <!-- App Container -->
+    <div class="max-w-7xl w-full mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden">
+        
+        <!-- Header Ribbon -->
+        <header class="px-5 py-4 border-b border-slate-800 bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <span class="px-2.5 py-1 text-xs font-bold tracking-widest uppercase text-cyan-400 bg-cyan-950/70 border border-cyan-800/60 rounded">
+                    Fig. 14.1 Interactive Rig
+                </span>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                        <span>Anatomi Audit Siklus Penjualan & Piutang: PT Nusantara Niaga Pratama</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-950 text-emerald-400 border border-emerald-800">
+                            TA 2023 / Terbuka
+                        </span>
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">
+                        Standar Audit (SA 320 / SA 450 / SA 500) • Arens, Elder, Beasley 18th Ed. Substantive Tests of Transactions
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Action Tools -->
+            <div class="flex items-center space-x-2">
+                <button id="btn-reset" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-lg flex items-center gap-1.5 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Reset Rig</span>
+                </button>
+                <button id="btn-toggle-flow" class="px-3 py-1.5 text-xs font-semibold text-cyan-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg flex items-center gap-1.5 transition shadow-sm shadow-cyan-500/20">
+                    <i data-lucide="play" class="w-3.5 h-3.5" id="flow-icon"></i>
+                    <span id="flow-text">Simulasikan Alur Dokumen</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+            
+            <!-- Center Stage: Isometric Graphic + Inspector Banner (7 Cols on LG) -->
+            <div class="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-800 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 p-4 relative">
+                
+                <!-- Stage Top Indicators -->
+                <div class="flex items-center justify-between z-10 mb-2">
+                    <div class="flex items-center space-x-2 text-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span class="text-slate-400">Modus Uji:</span>
+                        <span id="active-test-count" class="font-bold text-cyan-400">3 Parameter Dipilih</span>
+                    </div>
+
+                    <!-- Flow Direction Switcher: Vouching vs Tracing -->
+                    <div class="inline-flex p-0.5 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px]">
+                        <button id="btn-flow-vouching" class="px-2.5 py-1 rounded-md text-xs font-medium text-cyan-400 bg-slate-800 shadow transition flex items-center gap-1" title="Buku Besar ke Dokumen Sumber (Occurrence)">
+                            <i data-lucide="arrow-left" class="w-3 h-3"></i> Vouching (Keterjadian)
+                        </button>
+                        <button id="btn-flow-tracing" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center gap-1" title="Dokumen Sumber ke Buku Besar (Completeness)">
+                            Tracing (Kelengkapan) <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SVG ISOMETRIC STAGE -->
+                <div class="relative w-full flex-1 flex items-center justify-center min-h-[360px] select-none">
+                    <svg viewBox="0 0 700 480" id="iso-stage" class="w-full h-auto max-h-[460px] filter drop-shadow-2xl">
+                        <defs>
+                            <!-- Linear Gradients for Isometric Shading -->
+                            <linearGradient id="top-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#334155" />
+                                <stop offset="100%" stop-color="#1e293b" />
+                            </linearGradient>
+                            <linearGradient id="side-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0f172a" />
+                                <stop offset="100%" stop-color="#020617" />
+                            </linearGradient>
+                            <linearGradient id="side-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1e293b" />
+                                <stop offset="100%" stop-color="#0f172a" />
+                            </linearGradient>
+
+                            <!-- Node Active Glows -->
+                            <radialGradient id="glow-red" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.9" />
+                                <stop offset="60%" stop-color="#f43f5e" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="#f43f5e" stop-opacity="0" />
+                            </radialGradient>
+                            <radialGradient id="glow-cyan" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.8" />
+                                <stop offset="70%" stop-color="#06b6d4" stop-opacity="0.2" />
+                                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+                            </radialGradient>
+
+                            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.75" />
+                            </filter>
+                        </defs>
+
+                        <!-- BASE ISOMETRIC SLAB -->
+                        <g filter="url(#shadow)">
+                            <!-- Base Top Face -->
+                            <polygon points="350,60 630,225 350,395 70,225" fill="url(#top-grad)" stroke="#475569" stroke-width="1.5" />
+                            <!-- Base Left Side -->
+                            <polygon points="70,225 350,395 350,425 70,255" fill="url(#side-left)" stroke="#334155" stroke-width="1" />
+                            <!-- Base Right Side -->
+                            <polygon points="350,395 630,225 630,255 350,425" fill="url(#side-right)" stroke="#334155" stroke-width="1" />
+                        </g>
+
+                        <!-- ISOMETRIC AUDIT RAIL / CONVEYOR -->
+                        <path id="audit-rail" d="M 180,285 L 460,125" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+                        <path d="M 180,285 L 460,125" stroke="#06b6d4" stroke-width="2" stroke-dasharray="8,8" opacity="0.6" />
+                        
+                        <!-- Secondary Track: Cash Flow & Shipping Verification -->
+                        <path d="M 240,325 L 520,165" stroke="#1e293b" stroke-width="4" stroke-dasharray="4,6" />
+
+                        <!-- ALERT HALOS (Animated when anomalies triggered) -->
+                        <circle id="halo-invoice" cx="370" cy="175" r="48" fill="url(#glow-red)" class="pulse-danger opacity-0 transition-opacity duration-300 pointer-events-none" />
+                        <circle id="halo-shipping" cx="280" cy="227" r="44" fill="url(#glow-red)" class="pulse-danger opacity-0 transition-opacity duration-300 pointer-events-none" />
+
+                        <!-- ================= STATIONS / NODES ================= -->
+
+                        <!-- 1. ORDER ENTRY STATION -->
+                        <g class="isometric-node group" id="node-order" transform="translate(190, 275)" onclick="inspectNode('order')">
+                            <!-- Pedestal -->
+                            <polygon points="0,-22 28,-6 0,10 -28,-6" fill="#334155" stroke="#64748b" class="group-hover:stroke-cyan-400 transition" />
+                            <polygon points="-28,-6 0,10 0,22 -28,6" fill="#0f172a" />
+                            <polygon points="0,10 28,-6 28,6 0,22" fill="#1e293b" />
+                            <!-- Pillar Floating Token -->
+                            <polygon points="0,-40 18,-30 0,-20 -18,-30" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5" />
+                            <text x="0" y="-48" font-size="11" fill="#cbd5e1" font-weight="700" text-anchor="middle" letter-spacing="0.5">1. Order Pesanan</text>
+                            <text x="0" y="36" font-size="9" fill="#94a3b8" text-anchor="middle">PO-3301 (Otorisasi)</text>
+                        </g>
+
+                        <!-- 2. SHIPPING / SURAT JALAN -->
+                        <g class="isometric-node group" id="node-shipping" transform="translate(280, 225)" onclick="inspectNode('shipping')">
+                            <polygon id="box-shipping-top" points="0,-22 28,-6 0,10 -28,-6" fill="#475569" stroke="#64748b" class="group-hover:stroke-cyan-400 transition" />
+                            <polygon points="-28,-6 0,10 0,22 -28,6" fill="#1e293b" />
+                            <polygon points="0,10 28,-6 28,6 0,22" fill="#334155" />
+                            <!-- Floating Shipping Symbol -->
+                            <polygon points="0,-40 18,-30 0,-20 -18,-30" fill="#0d9488" stroke="#2dd4bf" stroke-width="1.5" id="shipping-pill" />
+                            <text x="0" y="-48" font-size="11" fill="#cbd5e1" font-weight="700" text-anchor="middle">2. Gudang & Kirim</text>
+                            <text x="0" y="36" font-size="9" fill="#94a3b8" text-anchor="middle" id="lbl-sj">SJ-882 (Cutoff 31 Des)</text>
+                        </g>
+
+                        <!-- 3. INVOICING / BILLING (FAKTUR) -->
+                        <g class="isometric-node group" id="node-invoice" transform="translate(370, 175)" onclick="inspectNode('invoice')">
+                            <polygon id="box-invoice-top" points="0,-26 34,-7 0,12 -34,-7" fill="#64748b" stroke="#94a3b8" stroke-width="1.5" class="group-hover:stroke-cyan-400 transition" />
+                            <polygon points="-34,-7 0,12 0,28 -34,9" fill="#1e293b" />
+                            <polygon points="0,12 34,-7 34,9 0,28" fill="#475569" />
+                            <!-- Floating Billing Indicator -->
+                            <polygon points="0,-46 20,-34 0,-22 -20,-34" fill="#6366f1" stroke="#818cf8" stroke-width="1.5" id="invoice-pill" />
+                            <text x="0" y="-55" font-size="12" fill="#38bdf8" font-weight="800" text-anchor="middle">3. Faktur Penjualan</text>
+                            <text x="0" y="42" font-size="9.5" fill="#f87171" font-weight="600" text-anchor="middle" id="lbl-inv">INV-9902 (Uji Vouching)</text>
+                        </g>
+
+                        <!-- 4. GENERAL LEDGER / BUKU BESAR & PIUTANG -->
+                        <g class="isometric-node group" id="node-gl" transform="translate(460, 125)" onclick="inspectNode('gl')">
+                            <polygon points="0,-22 28,-6 0,10 -28,-6" fill="#334155" stroke="#64748b" class="group-hover:stroke-cyan-400 transition" />
+                            <polygon points="-28,-6 0,10 0,22 -28,6" fill="#0f172a" />
+                            <polygon points="0,10 28,-6 28,6 0,22" fill="#1e293b" />
+                            <!-- Floating Ledger Sign -->
+                            <polygon points="0,-40 18,-30 0,-20 -18,-30" fill="#d97706" stroke="#fbbf24" stroke-width="1.5" />
+                            <text x="0" y="-48" font-size="11" fill="#cbd5e1" font-weight="700" text-anchor="middle">4. Jurnal & Ledger</text>
+                            <text x="0" y="36" font-size="9" fill="#94a3b8" text-anchor="middle">Buku Pembantu Piutang</text>
+                        </g>
+
+                        <!-- CARRIAGE INSPECTOR (DYNAMIC PROBE ON AUDIT RAIL) -->
+                        <g id="carriage" transform="translate(348, 189)" class="transition-transform duration-300 ease-out">
+                            <!-- Carriage Isometric Geometry -->
+                            <polygon points="0,-16 22,-4 0,8 -22,-4" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5" />
+                            <polygon points="-22,-4 0,8 0,18 -22,6" fill="#0891b2" />
+                            <polygon points="0,8 22,-4 22,6 0,18" fill="#0e7490" />
+                            <!-- Vertical Laser Probe Rod -->
+                            <line x1="0" y1="0" x2="0" y2="-52" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
+                            <circle cx="0" cy="-54" r="6" fill="#ffffff" stroke="#0891b2" stroke-width="2" />
+                            <circle cx="0" cy="-54" r="2" fill="#06b6d4" />
+                            <text x="0" y="-64" font-size="9" fill="#22d3ee" text-anchor="middle" font-weight="bold">PROBE AUDIT</text>
+                        </g>
+
+                        <!-- MATERIALITY SPEEDOMETER DIAL GAUGE -->
+                        <g transform="translate(540, 205)">
+                            <!-- Base Bezel Cylinder -->
+                            <ellipse cx="0" cy="22" rx="55" ry="30" fill="#090d16" stroke="#1e293b" stroke-width="2" />
+                            <ellipse cx="0" cy="0" rx="55" ry="30" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5" />
+                            
+                            <!-- Gauge Dial Face Scales -->
+                            <!-- Green Safe Zone -->
+                            <path d="M -42,-2 A 44 24 0 0 1 -15,-18" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                            <!-- Yellow Warning Zone -->
+                            <path d="M -10,-20 A 44 24 0 0 1 18,-18" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                            <!-- Red Danger Adverse Zone -->
+                            <path d="M 24,-16 A 44 24 0 0 1 42,-2" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" />
+
+                            <!-- Needle Assembly Pivot -->
+                            <g id="gauge-needle-group" style="transform-origin: 0px 0px; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);">
+                                <line x1="0" y1="0" x2="0" y2="-32" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                                <circle cx="0" cy="0" r="7" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5" />
+                            </g>
+
+                            <!-- Gauge Markings & Subtitle -->
+                            <text x="0" y="16" font-size="9" fill="#94a3b8" text-anchor="middle" font-weight="700">TOLERABLE MISSTATEMENT</text>
+                            <text x="0" y="27" font-size="7.5" fill="#64748b" text-anchor="middle">SA 320 / SA 450 Threshold</text>
+                        </g>
+
+                        <!-- Dynamic Flow Tracer Particle -->
+                        <circle id="flow-particle" cx="190" cy="275" r="5" fill="#38bdf8" opacity="0" class="pointer-events-none filter drop-shadow">
+                            <animate id="flow-anim" attributeName="opacity" values="0;1;1;0" dur="2s" repeatCount="indefinite" />
+                        </circle>
+                    </svg>
+                </div>
+
+                <!-- Interactive Document Inspector Drawer (Click station to view details) -->
+                <div id="inspector-card" class="mt-2 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-inner">
+                    <div class="flex items-start space-x-3">
+                        <div id="inspector-icon-wrap" class="p-2.5 rounded-lg bg-cyan-950 border border-cyan-800 text-cyan-400">
+                            <i data-lucide="file-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="inspector-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">Pemeriksaan Stasiun: Stasiun 3 (Faktur Penjualan)</span>
+                                <span id="inspector-subbadge" class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-1.5 py-0.5 rounded font-mono">INV-9902</span>
+                            </div>
+                            <p id="inspector-desc" class="text-xs text-slate-300 mt-0.5">
+                                Terdeteksi pencatatan piutang Rp 1.500.000.000 tanpa disertai Surat Jalan sah (Faktur Fiktif / Overstatement Penjualan).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <span class="text-[11px] text-slate-400">Asersi Kunci:</span>
+                        <span id="inspector-assertion" class="px-2 py-1 bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium rounded">
+                            Keterjadian (Occurrence)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Controls & Audit Analytics Dashboard (5 Cols on LG) -->
+            <div class="lg:col-span-5 flex flex-col bg-slate-900/40 p-4 sm:p-5 space-y-4">
+                
+                <!-- Section 1: Substantive Audit Simulation Toggles -->
+                <div class="bg-slate-850/80 border border-slate-800 rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-cyan-400"></i>
+                            <h2 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Simulasi Temuan Audit (7 Objectives)</h2>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-mono">SA 500 / 330</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Bogus Invoice Switch -->
+                        <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 cursor-pointer transition group">
+                            <div class="flex flex-col pr-2">
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-cyan-400 transition">1. Faktur Fiktif (INV-9902)</span>
+                                <span class="text-[11px] text-slate-400">Asersi Keterjadian (Occurrence) • Overstatement</span>
+                            </div>
+                            <div class="flex items-center space-x-2 shrink-0">
+                                <span class="text-xs font-mono font-bold text-rose-400">Rp 1,50 M</span>
+                                <input type="checkbox" id="chk-bogus" checked class="w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                            </div>
+                        </label>
+
+                        <!-- Cutoff Misstatement Switch -->
+                        <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 cursor-pointer transition group">
+                            <div class="flex flex-col pr-2">
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-cyan-400 transition">2. Pisah Batas (Cutoff SJ-882)</span>
+                                <span class="text-[11px] text-slate-400">Kirim 31 Des, dibukukan 2 Jan • Timing/Cutoff</span>
+                            </div>
+                            <div class="flex items-center space-x-2 shrink-0">
+                                <span class="text-xs font-mono font-bold text-amber-400">Rp 350 Jt</span>
+                                <input type="checkbox" id="chk-cutoff" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                            </div>
+                        </label>
+
+                        <!-- Unbilled Shipment Switch -->
+                        <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 cursor-pointer transition group">
+                            <div class="flex flex-col pr-2">
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-cyan-400 transition">3. Pengiriman Belum Difakturkan</span>
+                                <span class="text-[11px] text-slate-400">Asersi Kelengkapan (Completeness) • Understatement</span>
+                            </div>
+                            <div class="flex items-center space-x-2 shrink-0">
+                                <span class="text-xs font-mono font-bold text-amber-400">Rp 200 Jt</span>
+                                <input type="checkbox" id="chk-unbilled" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                            </div>
+                        </label>
+
+                        <!-- Mechanical Accuracy Switch -->
+                        <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 cursor-pointer transition group">
+                            <div class="flex flex-col pr-2">
+                                <span class="text-xs font-semibold text-slate-200 group-hover:text-cyan-400 transition">4. Salah Hitung Diskon & PPN</span>
+                                <span class="text-[11px] text-slate-400">Akurasi Kalkulasi (Mechanical Accuracy)</span>
+                            </div>
+                            <div class="flex items-center space-x-2 shrink-0">
+                                <span class="text-xs font-mono font-bold text-slate-400">Rp 85 Jt</span>
+                                <input type="checkbox" id="chk-accuracy" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 2: Audit Sampling Scope Slider & Extrapolation -->
+                <div class="bg-slate-850/80 border border-slate-800 rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i>
+                            <h2 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Cakupan Sampel Transaksi</h2>
+                        </div>
+                        <span id="lbl-sample" class="text-sm font-bold font-mono text-cyan-400 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800">
+                            60% Populasi
+                        </span>
+                    </div>
+
+                    <input type="range" id="rng-sample" min="15" max="100" value="60" step="5" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400 mb-2">
+
+                    <div class="flex justify-between items-center text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+                        <span>Sampel Uji: <strong id="lbl-sample-count" class="text-slate-200">120 Faktur</strong></span>
+                        <span>Estimasi Presisi: <strong id="lbl-precision" class="text-cyan-400">±3.5%</strong></span>
+                    </div>
+                </div>
+
+                <!-- Section 3: Materiality Framework & Audit Opinion Verdict -->
+                <div class="bg-slate-850/80 border border-slate-800 rounded-xl p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="scale" class="w-4 h-4 text-cyan-400"></i>
+                            <h2 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Metrik Materialitas (SA 320 & SA 450)</h2>
+                        </div>
+                        <span class="text-[10px] text-slate-500">Benchmark: 1.5% Revenue</span>
+                    </div>
+
+                    <!-- Materiality Comparison Matrix -->
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                            <div class="text-[11px] text-slate-400">Planning Materiality (PM)</div>
+                            <div class="text-base font-bold font-mono text-slate-200 mt-0.5">Rp 1,20 M</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Ambang Laporan Keseluruhan</div>
+                        </div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                            <div class="text-[11px] text-slate-400">Tolerable Misstatement (TM)</div>
+                            <div class="text-base font-bold font-mono text-cyan-400 mt-0.5">Rp 600 Jt</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">50% PM (Level Siklus Penjualan)</div>
+                        </div>
+                    </div>
+
+                    <!-- Unadjusted Total Summary -->
+                    <div class="p-3 bg-slate-900/90 rounded-lg border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] text-slate-400 font-medium">Akumulasi Salah Saji (Faktual + Proyeksi)</div>
+                            <div id="txt-total-misstatement" class="text-lg font-bold font-mono text-rose-400 tracking-tight">
+                                Rp 1.500.000.000
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-slate-400 block">Rasio TM</span>
+                            <span id="txt-tm-ratio" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-red-900">
+                                250% (Eksploitasi)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Audit Opinion Badge Result -->
+                    <div id="badge-opinion" class="p-3.5 rounded-xl border flex items-center justify-between font-bold text-xs uppercase tracking-wide transition-all shadow-md bg-rose-950/60 text-rose-400 border-rose-800/80">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="alert-octagon" class="w-5 h-5" id="opinion-icon"></i>
+                            <div>
+                                <span class="block text-[10px] tracking-widest text-slate-400">KESIMPULAN OPINI AUDITOR</span>
+                                <span id="opinion-text" class="text-sm font-extrabold">TIDAK WAJAR (ADVERSE OPINION)</span>
+                            </div>
+                        </div>
+                        <button id="btn-remedy" class="text-[10px] px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded transition" title="Koreksi Otomatis Audit (Jurnal Penyesuaian)">
+                            Ajukan Jurnal Usulan
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer / Technical Audit Standard Notes -->
+        <footer class="px-5 py-3 border-t border-slate-800 bg-slate-950 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5 text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span>Rig Terhubung Aktif (Audit Sim v3.4)</span>
+                </span>
+                <span class="hidden md:inline text-slate-500">•</span>
+                <span class="hidden md:inline text-slate-400">
+                    Klik pada masing-masing stasiun isometrik untuk memeriksa berkas dan asersi transaksi.
+                </span>
+            </div>
+            <div class="text-slate-400 font-mono text-[11px]">
+                KAP Haryanto & Rekan • KKP Arens Ref: Sales-WP-2023-A1
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Notification Toast for Audit Proposals -->
+    <div id="audit-toast" class="fixed bottom-6 right-6 transform translate-y-24 opacity-0 transition-all duration-300 max-w-sm bg-slate-900 border border-cyan-500/50 text-slate-200 text-xs p-3.5 rounded-xl shadow-2xl flex items-start space-x-3 pointer-events-none z-50">
+        <div class="p-1.5 bg-cyan-950 text-cyan-400 rounded">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        </div>
+        <div>
+            <div class="font-bold text-cyan-400 mb-0.5">Jurnal Koreksi Diajukan</div>
+            <div id="toast-message" class="text-slate-300 text-[11px]">
+                Manajemen menerima jurnal penyesuaian: Debit Pendapatan Diterima di Muka, Kredit Piutang Usaha.
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Controller Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Control Elements
+        const chkBogus = document.getElementById('chk-bogus');
+        const chkCutoff = document.getElementById('chk-cutoff');
+        const chkUnbilled = document.getElementById('chk-unbilled');
+        const chkAccuracy = document.getElementById('chk-accuracy');
+
+        const rngSample = document.getElementById('rng-sample');
+        const lblSample = document.getElementById('lbl-sample');
+        const lblSampleCount = document.getElementById('lbl-sample-count');
+        const lblPrecision = document.getElementById('lbl-precision');
+
+        const txtTotal = document.getElementById('txt-total-misstatement');
+        const txtTmRatio = document.getElementById('txt-tm-ratio');
+        const badgeOpinion = document.getElementById('badge-opinion');
+        const opinionText = document.getElementById('opinion-text');
+        const opinionIcon = document.getElementById('opinion-icon');
+        const activeTestCount = document.getElementById('active-test-count');
+
+        // SVG Elements
+        const needleGroup = document.getElementById('gauge-needle-group');
+        const carriage = document.getElementById('carriage');
+        const haloInvoice = document.getElementById('halo-invoice');
+        const haloShipping = document.getElementById('halo-shipping');
+        const boxInvoiceTop = document.getElementById('box-invoice-top');
+        const boxShippingTop = document.getElementById('box-shipping-top');
+
+        // Buttons
+        const btnReset = document.getElementById('btn-reset');
+        const btnToggleFlow = document.getElementById('btn-toggle-flow');
+        const flowText = document.getElementById('flow-text');
+        const flowIcon = document.getElementById('flow-icon');
+        const btnFlowVouching = document.getElementById('btn-flow-vouching');
+        const btnFlowTracing = document.getElementById('btn-flow-tracing');
+        const btnRemedy = document.getElementById('btn-remedy');
+        const auditToast = document.getElementById('audit-toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Inspector Drawer Elements
+        const inspectorTitle = document.getElementById('inspector-title');
+        const inspectorSubbadge = document.getElementById('inspector-subbadge');
+        const inspectorDesc = document.getElementById('inspector-desc');
+        const inspectorAssertion = document.getElementById('inspector-assertion');
+
+        // Audit Constants (in IDR)
+        const VAL_BOGUS = 1500000000;      // 1.5 Billion
+        const VAL_CUTOFF = 350000000;      // 350 Million
+        const VAL_UNBILLED = 200000000;    // 200 Million
+        const VAL_ACCURACY = 85000000;     // 85 Million
+
+        const PLANNING_MATERIALITY = 1200000000; // PM: 1.2 Billion
+        const TOLERABLE_MISSTATEMENT = 600000000; // TM: 600 Million
+
+        let isFlowRunning = false;
+        let flowTimer = null;
+        let auditFlowMode = 'vouching'; // 'vouching' or 'tracing'
+
+        // Audit Station Data Repository for Interactive Inspection
+        const stationDetails = {
+            order: {
+                title: "Stasiun 1: Penerimaan Order & Otorisasi Kredit",
+                subbadge: "PO-3301 & Form Persetujuan",
+                desc: "Pemeriksaan limit kredit pelanggan sebelum barang disiapkan. Kegagalan kontrol pada simpul ini memicu risiko piutang tak tertagih (Bad Debt Risk).",
+                assertion: "Otorisasi & Keabsahan (Authorization)",
+                coords: { x: 190, y: 275 }
+            },
+            shipping: {
+                title: "Stasiun 2: Pengeluaran Gudang & Pengiriman (Surat Jalan)",
+                subbadge: "SJ-882 (Tanggal 31 Des)",
+                desc: "Pengujian dokumen nomor urut cetak Surat Jalan bernomor SJ-882. Dokumen fisik keluar tanggal 31 Desember, namun delay pengiriman ke akuntansi memicu salah saji Cutoff.",
+                assertion: "Pisah Batas & Kelengkapan (Timing & Completeness)",
+                coords: { x: 280, y: 225 }
+            },
+            invoice: {
+                title: "Stasiun 3: Penerbitan Faktur Penjualan (Billing)",
+                subbadge: "INV-9902 (Rp 1,5 Miliar)",
+                desc: "Verifikasi faktur komersial terhadap surat jalan dan order resmi. Teridentifikasi adanya faktur fiktif tanpa bukti fisik pengiriman (Indikasi Manipulasi Revenue).",
+                assertion: "Keterjadian & Akurasi (Occurrence & Accuracy)",
+                coords: { x: 370, y: 175 }
+            },
+            gl: {
+                title: "Stasiun 4: Buku Besar Penjualan & Buku Pembantu Piutang",
+                subbadge: "GL Acc #1120 / #4100",
+                desc: "Pengecekan kesesuaian jurnal penjualan bulanan dan rekonsiliasi total piutang dengan akun pengendali buku besar (General Ledger Masterfile).",
+                assertion: "Posting & Peringkasan (Posting & Summarization)",
+                coords: { x: 460, y: 125 }
+            }
+        };
+
+        // Recalculate Model State
+        function updateAuditModel() {
+            let directMisstatement = 0;
+            let activeCount = 0;
+
+            if (chkBogus.checked) {
+                directMisstatement += VAL_BOGUS;
+                activeCount++;
+            }
+            if (chkCutoff.checked) {
+                directMisstatement += VAL_CUTOFF;
+                activeCount++;
+            }
+            if (chkUnbilled.checked) {
+                directMisstatement += VAL_UNBILLED;
+                activeCount++;
+            }
+            if (chkAccuracy.checked) {
+                directMisstatement += VAL_ACCURACY;
+                activeCount++;
+            }
+
+            activeTestCount.textContent = `${activeCount} Parameter Terdeteksi`;
+
+            // Apply Sampling Extrapolation Projection
+            const samplePercent = parseInt(rngSample.value, 10);
+            // Non-tested population risk projection formula
+            const extrapolationFactor = (100 / samplePercent);
+            // Projected misstatement calculation
+            const projectedTotal = Math.round(directMisstatement * (1 + ((extrapolationFactor - 1) * 0.22)));
+
+            // Update Currency Text
+            txtTotal.textContent = "Rp " + projectedTotal.toLocaleString('id-ID');
+
+            // TM Ratio Computation
+            const ratioPercent = Math.round((projectedTotal / TOLERABLE_MISSTATEMENT) * 100);
+            txtTmRatio.textContent = `${ratioPercent}% dari TM`;
+
+            // Gauge Needle Rotation Calculation
+            // Scale: -45 deg (0 Rp) to +45 deg (150% PM or 1.8M+)
+            const maxGaugeValue = PLANNING_MATERIALITY * 1.5;
+            const ratioForGauge = Math.min(projectedTotal / maxGaugeValue, 1);
+            const needleDegree = -45 + (ratioForGauge * 90);
+            needleGroup.style.transform = `rotate(${needleDegree}deg)`;
+
+            // Visual Anomaly Triggers on Nodes
+            if (chkBogus.checked) {
+                haloInvoice.classList.remove('opacity-0');
+                haloInvoice.classList.add('opacity-100');
+                boxInvoiceTop.setAttribute('fill', '#e11d48');
+            } else {
+                haloInvoice.classList.add('opacity-0');
+                haloInvoice.classList.remove('opacity-100');
+                boxInvoiceTop.setAttribute('fill', '#64748b');
+            }
+
+            if (chkCutoff.checked || chkUnbilled.checked) {
+                haloShipping.classList.remove('opacity-0');
+                haloShipping.classList.add('opacity-100');
+                boxShippingTop.setAttribute('fill', '#d97706');
+            } else {
+                haloShipping.classList.add('opacity-0');
+                haloShipping.classList.remove('opacity-100');
+                boxShippingTop.setAttribute('fill', '#475569');
+            }
+
+            // Audit Opinion Determination (SA 700 / 705)
+            if (projectedTotal > PLANNING_MATERIALITY) {
+                // Adverse Opinion (Pervasive & Material)
+                badgeOpinion.className = "p-3.5 rounded-xl border flex items-center justify-between font-bold text-xs uppercase tracking-wide transition-all shadow-md bg-rose-950/70 text-rose-300 border-rose-700/80";
+                opinionText.textContent = "TIDAK WAJAR (ADVERSE OPINION)";
+                txtTotal.className = "text-lg font-bold font-mono text-rose-400 tracking-tight";
+                txtTmRatio.className = "text-xs font-mono font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800";
+            } else if (projectedTotal > TOLERABLE_MISSTATEMENT) {
+                // Qualified Opinion (Material but not Pervasive)
+                badgeOpinion.className = "p-3.5 rounded-xl border flex items-center justify-between font-bold text-xs uppercase tracking-wide transition-all shadow-md bg-amber-950/70 text-amber-300 border-amber-700/80";
+                opinionText.textContent = "WAJAR DENGAN PENGECUALIAN (WDP)";
+                txtTotal.className = "text-lg font-bold font-mono text-amber-400 tracking-tight";
+                txtTmRatio.className = "text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800";
+            } else {
+                // Unqualified Clean Opinion
+                badgeOpinion.className = "p-3.5 rounded-xl border flex items-center justify-between font-bold text-xs uppercase tracking-wide transition-all shadow-md bg-emerald-950/70 text-emerald-300 border-emerald-700/80";
+                opinionText.textContent = "WAJAR TANPA PENGECUALIAN (WTP / UNQUALIFIED)";
+                txtTotal.className = "text-lg font-bold font-mono text-emerald-400 tracking-tight";
+                txtTmRatio.className = "text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800";
+            }
+        }
+
+        // Move Probe Carriage Along the Audit Rail Coordinates
+        function setCarriagePosition(ratio) {
+            // Rail Start: (180, 285), Rail End: (460, 125)
+            const startX = 180, startY = 285;
+            const endX = 460, endY = 125;
+            const curX = startX + ((endX - startX) * ratio);
+            const curY = startY + ((endY - startY) * ratio);
+            carriage.setAttribute('transform', `translate(${curX}, ${curY})`);
+        }
+
+        // Node Inspection Handler
+        function inspectNode(nodeKey) {
+            const data = stationDetails[nodeKey];
+            if (!data) return;
+
+            inspectorTitle.textContent = `Pemeriksaan: ${data.title}`;
+            inspectorSubbadge.textContent = data.subbadge;
+            inspectorDesc.textContent = data.desc;
+            inspectorAssertion.textContent = data.assertion;
+
+            // Animate Carriage Probe directly to the clicked station coordinates
+            carriage.setAttribute('transform', `translate(${data.coords.x}, ${data.coords.y + 14})`);
+        }
+
+        // Sampling Scope Slider Event
+        rngSample.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            lblSample.textContent = val + '% Populasi';
+            lblSampleCount.textContent = Math.round(200 * (val / 100)) + ' Faktur';
+            
+            // Precision calculation simulation
+            const precision = (8 - (val * 0.06)).toFixed(1);
+            lblPrecision.textContent = `±${precision}%`;
+
+            setCarriagePosition(val / 100);
+            updateAuditModel();
+        });
+
+        // Direction Toggle Actions (Vouching vs Tracing)
+        btnFlowVouching.addEventListener('click', () => {
+            auditFlowMode = 'vouching';
+            btnFlowVouching.className = "px-2.5 py-1 rounded-md text-xs font-medium text-cyan-400 bg-slate-800 shadow transition flex items-center gap-1";
+            btnFlowTracing.className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center gap-1";
+            inspectNode('invoice');
+            showToast("Arah Audit: Vouching (Buku Besar ke Dokumen Fisik untuk menguji Keterjadian).");
+        });
+
+        btnFlowTracing.addEventListener('click', () => {
+            auditFlowMode = 'tracing';
+            btnFlowTracing.className = "px-2.5 py-1 rounded-md text-xs font-medium text-cyan-400 bg-slate-800 shadow transition flex items-center gap-1";
+            btnFlowVouching.className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center gap-1";
+            inspectNode('shipping');
+            showToast("Arah Audit: Tracing (Dokumen Sumber ke Buku Besar untuk menguji Kelengkapan).");
+        });
+
+        // Automated Document Flow Animation Loop
+        btnToggleFlow.addEventListener('click', () => {
+            isFlowRunning = !isFlowRunning;
+            if (isFlowRunning) {
+                flowText.textContent = "Hentikan Simulasi";
+                flowIcon.setAttribute('data-lucide', 'square');
+                lucide.createIcons();
+
+                let step = 0;
+                const stations = ['order', 'shipping', 'invoice', 'gl'];
+                if (auditFlowMode === 'vouching') stations.reverse();
+
+                flowTimer = setInterval(() => {
+                    inspectNode(stations[step]);
+                    step = (step + 1) % stations.length;
+                }, 1800);
+            } else {
+                flowText.textContent = "Simulasikan Alur Dokumen";
+                flowIcon.setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+                clearInterval(flowTimer);
+            }
+        });
+
+        // Proposal Adjustment Auto-Remedy (Jurnal Koreksi)
+        btnRemedy.addEventListener('click', () => {
+            chkBogus.checked = false;
+            chkCutoff.checked = false;
+            chkUnbilled.checked = false;
+            chkAccuracy.checked = false;
+            updateAuditModel();
+            inspectNode('invoice');
+            showToast("Jurnal Koreksi Disetujui: Membalik piutang fiktif INV-9902 & reklasifikasi cutoff penjualan.");
+        });
+
+        // Reset Rig to Default Parameters
+        btnReset.addEventListener('click', () => {
+            chkBogus.checked = true;
+            chkCutoff.checked = false;
+            chkUnbilled.checked = false;
+            chkAccuracy.checked = false;
+            rngSample.value = 60;
+            lblSample.textContent = '60% Populasi';
+            lblSampleCount.textContent = '120 Faktur';
+            lblPrecision.textContent = '±3.5%';
+            setCarriagePosition(0.6);
+            inspectNode('invoice');
+            updateAuditModel();
+            showToast("Rig Audit berhasil dikembalikan ke status awal dokumen.");
+        });
+
+        // Toast Helper
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            auditToast.classList.remove('translate-y-24', 'opacity-0');
+            auditToast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                auditToast.classList.add('translate-y-24', 'opacity-0');
+                auditToast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3600);
+        }
+
+        // Attach Switch Listeners
+        [chkBogus, chkCutoff, chkUnbilled, chkAccuracy].forEach(el => {
+            el.addEventListener('change', updateAuditModel);
+        });
+
+        // Window Load Initialization
+        window.addEventListener('load', () => {
+            setCarriagePosition(0.6);
+            updateAuditModel();
+            inspectNode('invoice');
+        });
+    </script>
+</body>
+</html>
