@@ -1,0 +1,269 @@
+================================================================================
+LAPORAN AUDIT SUBSTANTIF & KERTAS KERJA PEMERIKSAAN (KKP)
+SIKLUS PENJUALAN DAN PENAGIHAN
+PT NUSANTARA NIAGA PRATAMA (PT NNP) - TAHUN BUKU 2023
+================================================================================
+
+Disusun Berdasarkan Sumber Kasus:
+1. kertas-kerja-pemeriksaan-pt-nnp.docx (Indeks KKP: BB-100)
+2. Untitled spreadsheet (Ringkasan & Materialitas, Jurnal Penjualan & Kas, Sub-Ledger)
+3. laporan-audit-substantif-pt-nnp.pdf (SA 320 / SA 500 / SA 505 / SA 700 / SA 705)
+4. Pemetaan ke Artefak Diorama 3D Isometrik (Stroked Toon + Fisika)
+
+--------------------------------------------------------------------------------
+1. IDENTITAS PENUGASAN & RINGKASAN EKSEKUTIF
+--------------------------------------------------------------------------------
+Nama Klien           : PT Nusantara Niaga Pratama (PT NNP)
+Periode Audit        : Untuk Tahun yang Berakhir 31 Desember 2023
+Siklus Diperiksa     : Siklus Penjualan dan Penagihan (Sales & Collection Cycle)
+Auditor Independen   : KAP External General Auditor
+Indeks KKP Utama     : BB-100 (Lead Schedule Sales & Accounts Receivable)
+Penyusun & Penelaah  : Senior External Auditor / Audit Partner, CPA (NIAP: 98.1402.7710)
+Lokasi & Tanggal KKP : Jakarta, 18 Oktober 2026
+Kerangka Standar     : SPAP (SA 240, SA 300, SA 315, SA 320, SA 500, SA 505, SA 700, SA 705)
+                       dan SAK (PSAK 14 Persediaan, PSAK 72 Pendapatan)
+Opini Terencana      : Wajar Dengan Pengecualian (SA 705) apabila AJE #1 ditolak;
+                       Wajar Tanpa Pengecualian (SA 700) apabila AJE #1-#4 diposting.
+
+Ringkasan Eksekutif:
+Tim auditor KAP Eksternal melaksanakan pengujian berbasis risiko (Risk-Based Audit)
+atas transaksi penjualan, penerimaan kas, pisah batas (cutoff) akhir tahun, serta
+konfirmasi pihak ketiga (SA 505) atas saldo Piutang Usaha PT NNP per 31 Desember 2023.
+Dari total sampel transaksi penjualan sebesar Rp 1.385.000.000, tim menemukan:
+  (a) Satu transaksi penjualan fiktif tanpa Surat Jalan (BOL) senilai Rp 520.000.000
+      (INV-2023-1190) yang melampaui ambang Planning Materiality (Rp 500.000.000);
+  (b) Dua salah saji pisah batas (cutoff) di akhir tahun berupa pengiriman in-transit
+      FOB Destination senilai Rp 180.000.000 (INV-2023-1191 / BL-1093, dengan HPP 70%
+      sebesar Rp 126.000.000) dan unbilled shipment senilai Rp 210.000.000
+      (BL-1092 / INV-2024-0001); serta
+  (c) Satu deviasi pengendalian internal berupa otorisasi kredit manual oleh Kepala
+      Divisi Sales atas transaksi Rp 350.000.000 (INV-2023-1189).
+
+--------------------------------------------------------------------------------
+2. PERHITUNGAN MATRIKS MATERIALITAS AUDIT (SA 320)
+--------------------------------------------------------------------------------
+Berdasarkan Laba Sebelum Pajak Operasional (EBT) Unaudited sebesar
+Rp 10.000.000.000 dan Total Aset Unaudited sebesar Rp 125.000.000.000:
+
++--------------------------------------------+-------------------+---------+-------------------+----------------------------------------+
+| Indikator / Tolok Ukur (Benchmark)         | Nilai Acuan (Rp)  | Persen  | Nilai (Rp)        | Keterangan / Acuan Standar             |
++--------------------------------------------+-------------------+---------+-------------------+----------------------------------------+
+| Total Aset Unaudited                       | 125.000.000.000   |   1,0%  |   1.250.000.000   | Acuan Sekunder Aset                    |
+| Laba Sebelum Pajak (EBT) Unaudited         |  10.000.000.000   |   5,0%  |     500.000.000   | Benchmark Utama (5% EBT)               |
+| Planning Materiality (PM)                  |     500.000.000   | 100,0%  |     500.000.000   | Ambang Batas Materialitas Perencanaan  |
+| Performance Materiality / Tolerable Error  |     500.000.000   |  70,0%  |     350.000.000   | 70% dari PM (SA 320.A13) - Batas AJE   |
+| Summary of Unadjusted Misstatements (SUM)  |     350.000.000   |   5,0%  |      17.500.000   | 5% dari TE (Trivial Threshold)         |
++--------------------------------------------+-------------------+---------+-------------------+----------------------------------------+
+
+Catatan Kebijakan Audit:
+Salah saji kumulatif di atas Tolerable Error (Rp 350.000.000) wajib dibuatkan Usulan
+Jurnal Penyesuaian Audit (Proposed AJE), sedangkan salah saji di bawah SUM
+(Rp 17.500.000) dianggap sepele (clearly trivial).
+
+--------------------------------------------------------------------------------
+3. MATRIKS PENGUJIAN PENGENDALIAN (TOC) & SUBSTANTIF TRANSAKSI (STOT)
+--------------------------------------------------------------------------------
+Mengikuti metodologi Arens (Chapter 14) yang menghubungkan empat tujuan utama audit
+transaksi siklus penjualan dengan pengendalian kunci klien:
+
+1. Keterjadian (Occurrence)
+   - Pengendalian Kunci : Penjualan didukung Bill of Lading (BOL) dan Sales Order (SO)
+                          terotorisasi; ERP seharusnya menolak input tanpa BOL valid.
+   - Pengujian TOC      : Memeriksa sampel faktur penjualan atas keberadaan BOL & SO.
+   - Pengujian STOT     : Vouching dari Jurnal Penjualan ke Faktur, BOL, dan SO.
+   - Hasil Uji          : GAGAL pada INV-2023-1190 (kelemahan bypass sistem ERP).
+
+2. Kelengkapan (Completeness)
+   - Pengendalian Kunci : Dokumen pengiriman (BOL) bernomor urut (prenumbered) dan
+                          dipertanggungjawabkan secara mingguan.
+   - Pengujian TOC      : Memeriksa urutan penomoran BOL dan melacak ke Jurnal Penjualan.
+   - Pengujian STOT     : Tracing dari sampel Bill of Lading ke Jurnal Penjualan.
+   - Hasil Uji          : Ditemukan BL-1092 dikirim 30/12/2023 tetapi baru ditagih
+                          pada 02/01/2024 (INV-2024-0001).
+
+3. Keakuratan (Accuracy)
+   - Pengendalian Kunci : Harga satuan diambil otomatis dari database price list
+                          yang telah diotorisasi.
+   - Pengujian TOC      : Menguji persetujuan perubahan harga pada database price list.
+   - Pengujian STOT     : Menghitung ulang (recompute) perkalian kuantitas dan harga.
+   - Hasil Uji          : Harga akurat, namun terdapat deviasi otorisasi kredit manual
+                          oleh Kadiv Sales pada INV-2023-1189 (Rp 350.000.000).
+
+4. Pisah Batas (Timing / Cutoff)
+   - Pengendalian Kunci : Pengiriman dilaporkan harian ke bagian penagihan dan
+                          dibukukan pada hari berikutnya.
+   - Pengujian TOC      : Memeriksa keakuratan tanggal dokumen pengiriman vs pencatatan.
+   - Pengujian STOT     : Membandingkan tanggal Jurnal Penjualan dengan tanggal BOL.
+   - Hasil Uji          : Ditemukan cutoff error pada INV-2023-1191 (BL-1093, FOB Dest.)
+                          dan unbilled shipment pada INV-2024-0001 (BL-1092).
+
+--------------------------------------------------------------------------------
+4. EKSTRAK SAMPEL TRANSAKSI PENJUALAN & PENERIMAAN KAS (DES 2023 - JAN 2024)
+--------------------------------------------------------------------------------
+A. Sampel Transaksi Siklus Penjualan (Total Sampel: Rp 1.385.000.000)
+
+1) INV-2023-1188 | Tgl Faktur: 20/12/2023 | Pelanggan: PT Bengkel Jaya Otomotif
+   - Dokumen      : SO-8810 | BOL: BL-1090 (Tgl Kirim: 20/12/2023)
+   - Nilai        : Rp 125.000.000
+   - Otorisasi    : Sistem (Otomatis) | Status Jurnal: Dicatat 20/12/2023
+   - Temuan Audit : Normal / Sesuai Prosedur (Asersi Occurrence terpenuhi).
+
+2) INV-2023-1189 | Tgl Faktur: 28/12/2023 | Pelanggan: CV Auto Part Makmur
+   - Dokumen      : SO-8815 | BOL: BL-1091 (Tgl Kirim: 28/12/2023)
+   - Nilai        : Rp 350.000.000
+   - Otorisasi    : Manual (Kadiv Sales) | Status Jurnal: Dicatat 28/12/2023
+   - Temuan Audit : Otorisasi Kredit Manual (Deviasi TOC; asersi Accuracy &
+                    Realizable Value perlu menjadi perhatian manajemen).
+
+3) INV-2023-1190 | Tgl Faktur: 31/12/2023 | Pelanggan: PT Mitra Armada Transport
+   - Dokumen      : SO-8820 | BOL: N/A (Kosong) | Tgl Kirim: Belum Dikirim
+   - Nilai        : Rp 520.000.000
+   - Otorisasi    : Bypass Sistem | Status Jurnal: Dicatat 31/12/2023
+   - Temuan Audit : PENJUALAN FIKTIF (Tanpa BOL) - Asersi Occurrence (SA 240).
+
+4) INV-2023-1191 | Tgl Faktur: 31/12/2023 | Pelanggan: PT Roda Sentosa
+   - Dokumen      : SO-8822 | BOL: BL-1093 (Tgl Kirim: 31/12/2023)
+   - Nilai        : Rp 180.000.000
+   - Otorisasi    : Sistem (Otomatis) | Status Jurnal: Dicatat 31/12/2023
+   - Temuan Audit : SALAH SAJI CUTOFF (FOB Destination; barang masih in-transit).
+
+5) INV-2024-0001 | Tgl Faktur: 02/01/2024 | Pelanggan: PT Bengkel Jaya Otomotif
+   - Dokumen      : SO-8825 | BOL: BL-1092 (Tgl Kirim: 30/12/2023)
+   - Nilai        : Rp 210.000.000
+   - Otorisasi    : Sistem (Otomatis) | Status Jurnal: Dicatat 02/01/2024
+   - Temuan Audit : UNBILLED SHIPMENT 2023 (Asersi Completeness & Cutoff).
+
+B. Jurnal Penerimaan Kas & Proof of Cash Receipts
+
+- CR-2023-098 | 22/12/2023 | PT Bengkel Jaya Otomotif | Faktur: INV-2023-1188
+  Nilai: Rp 125.000.000 | Bank Mandiri - 11800 | Keterangan: Lunas tepat waktu.
+- CR-2023-099 | 29/12/2023 | CV Auto Part Makmur      | Faktur: INV-2023-1189
+  Nilai: Rp 350.000.000 | Bank BCA - 88200     | Keterangan: Lunas dengan skema khusus.
+- CR-2024-002 | 05/01/2024 | PT Bengkel Jaya Otomotif | Faktur: INV-2024-0001
+  Nilai: Rp 210.000.000 | Bank Mandiri - 11800 | Keterangan: Pelunasan transaksi unbilled.
+
+--------------------------------------------------------------------------------
+5. MEMORANDUM TEMUAN AUDIT UTAMA (5C FRAMEWORK)
+--------------------------------------------------------------------------------
+Temuan 1: Pengakuan Penjualan Fiktif Tanpa Pengiriman Fisik (INV-2023-1190)
+- Condition      : PT NNP mencatat Faktur Penjualan INV-2023-1190 kepada PT Mitra
+                   Armada Transport sebesar Rp 520.000.000 pada 31 Desember 2023
+                   tanpa Surat Jalan (BOL) dan tanpa bukti pengiriman fisik barang.
+- Criteria       : PSAK 72 mensyaratkan pendapatan diakui hanya apabila kendali
+                   atas barang telah berpindah kepada pelanggan. SA 240 mengatur
+                   tanggung jawab auditor terkait kecurangan (fraud).
+- Cause          : Adanya dorongan (pressure) pencapaian target penjualan akhir
+                   tahun serta kelemahan sistem ERP yang mengizinkan bypass
+                   otorisasi penagihan tanpa validasi nomor BOL.
+- Effect         : Overstatement Penjualan Kredit dan Piutang Usaha sebesar
+                   Rp 520.000.000 per 31 Desember 2023 (melebihi Planning
+                   Materiality sebesar Rp 500.000.000).
+- Recommendation : Manajemen wajib memposting Usulan AJE #1 untuk membatalkan
+                   transaksi penjualan fiktif tersebut dan mengunci fitur bypass
+                   input penagihan pada sistem ERP tanpa BOL yang valid.
+
+Temuan Pendukung (Cutoff & Kontrol Kredit):
+- Cutoff FOB Destination (INV-2023-1191 / BL-1093 - Rp 180.000.000): Barang masih
+  dalam perjalanan per 31/12/2023 sehingga kendali belum berpindah (AJE #2) dan
+  persediaan in-transit sebesar 70% HPP (Rp 126.000.000) wajib dipulihkan (AJE #4).
+- Unbilled Shipment (BL-1092 / INV-2024-0001 - Rp 210.000.000): Barang dikirim
+  30/12/2023 namun baru difakturkan 02/01/2024, sehingga wajib diakui di tahun
+  buku 2023 melalui AJE #3.
+- Otorisasi Manual (INV-2023-1189 - Rp 350.000.000): Persetujuan kredit diberikan
+  secara manual oleh Kadiv Sales; perlu penegakan pemisahan tugas dan otorisasi
+  kredit oleh Departemen Kredit.
+
+--------------------------------------------------------------------------------
+6. SUB-LEDGER PIUTANG USAHA (#1120) & KONFIRMASI PIHAK KETIGA (SA 505)
+--------------------------------------------------------------------------------
++----------+---------------------------+---------------+-------------+-------------+---------------+---------------------------+
+| Kode     | Nama Pelanggan            | Unaudited(Rp) | AJE Dr (Rp) | AJE Cr (Rp) | Audited (Rp)  | Hasil Konfirmasi SA 505   |
++----------+---------------------------+---------------+-------------+-------------+---------------+---------------------------+
+| CUST-001 | PT Bengkel Jaya Otomotif  |   210.000.000 | 210.000.000 |           0 |   420.000.000 | Setuju / Cocok (+AJE #3)  |
+| CUST-002 | CV Auto Part Makmur       |   350.000.000 |           0 |           0 |   350.000.000 | Setuju / Cocok            |
+| CUST-003 | PT Mitra Armada Transport |   520.000.000 |           0 | 520.000.000 |             0 | MENOLAK (Surat Penolakan) |
+| CUST-004 | PT Roda Sentosa           |   180.000.000 |           0 | 180.000.000 |             0 | Beda Waktu (In-Transit)   |
+| CUST-005 | Pelanggan Lain-Lain       | 1.190.000.000 |           0 |           0 | 1.190.000.000 | Setuju Sampel Konfirmasi  |
++----------+---------------------------+---------------+-------------+-------------+---------------+---------------------------+
+| TOTAL    | PIUTANG USAHA (#1120)     | 2.450.000.000 | 210.000.000 | 700.000.000 | 1.960.000.000 | Net Koreksi: -490.000.000 |
++----------+---------------------------+---------------+-------------+-------------+---------------+---------------------------+
+
+--------------------------------------------------------------------------------
+7. DAFTAR USULAN JURNAL PENYESUAIAN AUDIT (PROPOSED AJEs)
+--------------------------------------------------------------------------------
+AJE #1 (PSAK 72 / SA 240 / SA 505 - Pembatalan Penjualan Fiktif INV-2023-1190)
+  Dr. #4100 Penjualan Kredit                         Rp 520.000.000
+      Cr. #1120 Piutang Usaha - PT Mitra Armada                     Rp 520.000.000
+
+AJE #2 (PSAK 72 / SA 500 - Koreksi Cutoff In-Transit FOB Destination BL-1093)
+  Dr. #4100 Penjualan Kredit                         Rp 180.000.000
+      Cr. #1120 Piutang Usaha - PT Roda Sentosa                     Rp 180.000.000
+
+AJE #3 (PSAK 72 / SA 500 - Pengakuan Unbilled Shipment 30/12/2023 BL-1092)
+  Dr. #1120 Piutang Usaha - PT Bengkel Jaya          Rp 210.000.000
+      Cr. #4100 Penjualan Kredit                                    Rp 210.000.000
+
+AJE #4 (PSAK 14 / Matching Principle - Pemulihan Persediaan In-Transit 70% HPP)
+  Dr. #1310 Persediaan Barang In-Transit             Rp 126.000.000
+      Cr. #5100 Beban Pokok Penjualan (HPP)                         Rp 126.000.000
+
+TOTAL PENYESUAIAN DEBET / KREDIT: Rp 1.036.000.000 / Rp 1.036.000.000
+Koreksi Bersih Piutang Usaha & Penjualan Kredit: -Rp 490.000.000
+
+--------------------------------------------------------------------------------
+8. WORKING TRIAL BALANCE (WTB) & CATATAN REKONSILIASI EBT ANTAR DOKUMEN
+--------------------------------------------------------------------------------
++-------+-------------------------------+-------------------+-------------------+-------------------+----------+
+| Kode  | Nama Akun                     | Unaudited (Rp)    | AJE Neto (Rp)     | Audited (Rp)      | Ref. KKP |
++-------+-------------------------------+-------------------+-------------------+-------------------+----------+
+| #1120 | Piutang Usaha                 |  2.450.000.000    |   -490.000.000    |  1.960.000.000    | BB-100   |
+| #1310 | Persediaan Barang In-Transit  |              0    |   +126.000.000    |    126.000.000    | BB-104   |
+| #4100 | Penjualan Kredit              | 48.500.000.000    |   -490.000.000    | 48.010.000.000    | BB-101   |
+| #5100 | Beban Pokok Penjualan (HPP)   | 33.950.000.000    |   -126.000.000    | 33.824.000.000    | BB-104   |
+| #9000 | Laba Sebelum Pajak (EBT) KKP  | 10.000.000.000    |   -364.000.000    |  9.636.000.000    | BB-100   |
++-------+-------------------------------+-------------------+-------------------+-------------------+----------+
+
+Catatan Rekonsiliasi EBT Pasca-AJE Antar Dokumen Sumber:
+- Pada kertas-kerja-pemeriksaan-pt-nnp.docx, dampak bersih AJE terhadap Laba
+  Sebelum Pajak (EBT) dihitung sebesar -Rp 364.000.000 (penurunan penjualan neto
+  -Rp 490.000.000 dikurangi penurunan HPP -Rp 126.000.000), sehingga EBT Audited
+  menjadi Rp 9.636.000.000.
+- Pada Untitled spreadsheet (tab Ringkasan & Materialitas), kolom Penyesuaian
+  Audit pada baris #9000 EBT hanya mencatat -Rp 126.000.000 sehingga EBT Audited
+  tertera Rp 9.874.000.000 karena belum mengikutsertakan dampak koreksi penjualan
+  neto -Rp 490.000.000. Laporan ini menyajikan angka KKP sebesar Rp 9.636.000.000
+  sebagai angka rekonsiliasi akuntansi yang lengkap.
+
+--------------------------------------------------------------------------------
+9. IMPLIKASI TERHADAP LAPORAN AUDITOR INDEPENDEN (SA 700 vs SA 705)
+--------------------------------------------------------------------------------
+1) Skenario 1 - Manajemen Menyetujui & Memposting Seluruh AJE #1 s.d. AJE #4:
+   Seluruh salah saji material (termasuk penjualan fiktif Rp 520.000.000 dan
+   cutoff Rp 180.000.000 / Rp 210.000.000 / Rp 126.000.000) telah terkoreksi
+   dalam Buku Besar ERP PT NNP. KAP menerbitkan Opini Wajar Tanpa Pengecualian
+   (Unmodified Opinion) sesuai SA 700.
+
+2) Skenario 2 - Manajemen Menolak Memposting AJE #1 (Rp 520.000.000):
+   Nilai salah saji yang belum dikoreksi sebesar Rp 520.000.000 melampaui
+   Planning Materiality (Rp 500.000.000) dan bersifat material (bahkan dapat
+   bersifat pervasif tergantung penolakan lainnya). Berdasarkan SA 705, KAP
+   wajib menerbitkan Opini Wajar Dengan Pengecualian (Qualified Opinion) atau
+   Opini Tidak Wajar (Adverse Opinion).
+
+--------------------------------------------------------------------------------
+10. PEMETAAN ARTEFAK KASUS KE DIORAMA 3D ISOMETRIK (STROKED TOON + FISIKA)
+--------------------------------------------------------------------------------
+Seluruh temuan kasus PT NNP di atas divisualisasikan ke dalam 8 zona interaktif
+pada Diorama 3D Isometrik bergaya Stroked Toon:
+- Zona 01 (zone-office-erp)   : Kantor ERP (celah bypass tanpa BOL) & Meja KKP BB-100.
+- Zona 02 (zone-inv-1188)     : Jalur Normal INV-2023-1188 (BL-1090 & CR-2023-098).
+- Zona 03 (zone-inv-1189)     : Gerbang Otorisasi Manual INV-2023-1189 (CR-2023-099).
+- Zona 04 (zone-inv-1190)     : Bay 3 Kosong Penjualan Fiktif INV-2023-1190 (AJE #1).
+- Zona 05 (zone-inv-1191)     : Truk In-Transit FOB Destination BL-1093 (AJE #2 & #4).
+- Zona 06 (zone-inv-2024)     : Gudang Unbilled Shipment BL-1092 / INV-2024-0001 (AJE #3).
+- Zona 07 (zone-sa505-confirm): Pos Konfirmasi SA 505 (CUST-001 s.d. CUST-005).
+- Zona 08 (zone-opinion-beacon): Menara Implikasi Opini SA 700 (hijau) vs SA 705 (merah).
+
+================================================================================
+AKHIR LAPORAN - KAP EXTERNAL GENERAL AUDITOR (NIAP: 98.1402.7710)
+================================================================================
